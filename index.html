@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  text-align:center;
+  background:#ffe6f0;
+  margin-top:100px;
+}
+h1{font-size:40px;}
+button{
+  font-size:20px;
+  padding:15px 25px;
+  margin:20px;
+  cursor:pointer;
+  border:none;
+  border-radius:12px;
+}
+#yes{background:#ff4d88;color:white;}
+#no{background:#ccc;}
+</style>
+</head>
+<body>
+
+<!-- MÜZİK -->
+<audio id="music" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h1 id="question">Will you be my Valentine? 💖</h1>
+
+<button id="yes" onclick="yesClick()">Yes ❤️</button>
+<button id="no" onclick="noClick()">No 😢</button>
+
+<script>
+let noCount = 0;
+
+// bazı telefonlarda müzik için ilk tıklama gerekir
+document.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+function yesClick(){
+  document.body.innerHTML="<h1>Yaaay 💕</h1>";
+}
+
+function noClick(){
+  noCount++;
+
+  if(noCount===1){
+    document.getElementById("question").innerText="Are you sure? 🥺";
+  }
+  else if(noCount===2){
+    document.getElementById("question").innerText="Are you really sure? 😭";
+  }
+  else{
+    document.body.innerHTML="<h1>😢💔</h1><p>Ouch… that hurt.</p>";
+  }
+}
+</script>
+
+</body>
+  </html>
